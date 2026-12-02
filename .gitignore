@@ -1,0 +1,8 @@
+renv/
+*.tif
+*.gpkg
+*.rds
+**/GRASS/Temp/
+GRASS/Temp/
+.Rhistory
+.Rproj.user/

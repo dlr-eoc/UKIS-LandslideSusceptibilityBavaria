@@ -1,0 +1,75 @@
+# Minimal configuration template for landslide susceptibility pipeline
+# Copy this file to "config.yml" and adjust the paths to your local data
+
+# administrative boundaries
+alkis_shape: "path/to/alkis_verwaltungsgebiete.shp"
+alkis_boundaries_prep: "path/to/alkis_admin_boundaries.gpkg"
+
+# georisk preparation
+georisk_objects: "path/to/georisk_objekt_epsg25832.shp"
+georisk_tearoff: "path/to/georisk_anbruch_epsg25832.shp"
+georisk_depos: "path/to/georisk_ablagerung_epsg25832.shp"
+NASA_inventory: "path/to/nasa_global_landslide_catalog.gdb"
+georisk_objects_prep: "data/data_prep/GEORISK_objects.gpkg"
+
+# optional: validation data (only needed if running validation script)
+georisk_objects_update_val: "path/to/georisk_objekt_update.shp"
+georisk_tearoff_update_val: "path/to/georisk_anbruch_update.shp"
+georisk_depos_update_val: "path/to/georisk_ablagerung_update.shp"
+georisk_objects_prep_update_val: "data/data_prep/GEORISK_objects_update_validation.gpkg"
+LfU_susceptibility_presentdeep: "path/to/ghk_tief_rutsch.shp"
+LfU_susceptibility_newdeep: "path/to/ghk_rutschanf.shp"
+LfU_susceptibility_shallow: "path/to/ghk_hang.shp"
+LfU_susceptibility_extremeshallow: "path/to/ghk_hang_extrem.shp"
+LfU_susceptibility_prep: "data/data_prep/LfU_Susceptibility_map.gpkg"
+
+# slope unit parameter tests 
+DEM_cog: "path/to/dem_1m_cloud_optimized.tif"
+tiles: "path/to/dem_tiles.gpkg"
+tiles20x20: "path/to/dem_tiles_20x20km.gpkg"
+rslopeunits_output: "data/output/rslopeunits_tests/"
+
+# slope-unit processing paths, run locally or on an HPC system
+data_drive: "path/to/data_root/"  # root folder, all paths below are relative to it
+local:
+  dem_5m: "LDBV_dem1/02_mosaic_bavaria_5mDEM.tif"
+  tiles_1x1: "LDBV_dem1/tiles1x1km.gpkg"
+  rslopeunits_out: "99_rslopeunits_alltiles/"
+  dem_tmp: "99_DEM_tmp_alltiles/"
+hpc:
+  dem_5m: "LDBV_dem1/02_mosaic_bavaria_5mDEM.tif"
+  alkis: "path/to/alkis_admin_boundaries.gpkg"
+  tiles_1x1: "LDBV_dem1/tiles1x1km.gpkg"
+  rslopeunits_out: "99_rslopeunits_alltiles/"
+  dem_tmp: "99_DEM_tmp_alltiles/"
+
+# covariate generation
+docker:
+  root: "/source/"                  # folder mounted into the container
+  DEM_5m: "data/input/02_mosaic_bavaria_5mDEM.tif"
+  alkis: "data/input/alkis_admin_boundaries.gpkg"
+  watercourse_detailed_vec: "data/input/fgn25_achsen_2016_by.shp"
+  watercourse_rough_vec: "data/input/HY-P-Waterbody-DE.gdb"
+  faults_vec: "data/input/StrukturLn.shp"
+  lakes_vec: "data/input/sev25_2016.shp"
+  watersheds: "data/input/ezg25_06_2016_by.shp"
+  huek250: "data/input/huek250_crop_bavaria.gpkg"
+  buek200: "data/input/buek200_utm_v10_bayern.shp"
+  dIGK25: "data/input/digk25_baugr_typ.shp"
+  landcover: "data/input/Land_Cover_DE_2015.tif"
+  precipitation: "data/input/DWD/"
+  rainfall_erosivity_4km: "data/input/Average_annual_R_CPS_Eval_2001-2019_EPSG3035_tempScaling1_9_mask_v1.tif"
+  georisk_objects_prep: "data/input/GEORISK_objects.gpkg"
+  rslopeunits_out: "data/output/99_rslopeunits_alltiles/"
+  dem_tmp: "data/output/tmp/DEM_cropped/"
+  whiteboxtools: "data/output/97_covariates_whiteboxtools/"
+  whiteboxtools_tmp: "data/output/tmp/"
+
+# outputs for later stages, relative to data_drive
+slopeunits_with_covariates: "97_covariates_whiteboxtools/"
+output_ML_models: "outputs_ML_models/"
+output_ML_models_tmp: "output_ML_models/tmp/"
+
+# validation plots
+slopeunits_pred_nogeom: "results/slopeunits_Bayern_pred_nogeom.csv"
+output_validation_plots: "results/plots/validation/"
