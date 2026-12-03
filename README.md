@@ -1,4 +1,4 @@
-# UKIS-LandslideSusceptibilityBavaria
+# [![UKIS](figs/ukis-logo.png)](https://www.dlr.de/en/eoc/about-us/german-remote-sensing-data-center/geo-risks-and-civil-security/information-systems-and-geomatics/ukis) UKIS-LandslideSusceptibilityBavaria
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 ![R](https://img.shields.io/badge/R-4.3.2-276DC3?logo=r&logoColor=white)
@@ -71,10 +71,21 @@ The input data are not part of this repository, but they are openly available:
 - **NASA COOLR:** [Cooperative Open Online Landslide Repository](https://gpm.nasa.gov/applications/landslides/coolr)
 - **All other input features** (geology, soil, land cover, rainfall erosivity, etc.) are listed in the paper.
 
-## License
+## Licenses
 
-The code is licensed under the [Apache License 2.0](LICENSE). Copyright © 2026 German Aerospace Center (DLR).
+This software is licensed under the [Apache 2.0 License](LICENSE).
 
-## Contact
+Copyright (c) 2026 German Aerospace Center (DLR) * German Remote Sensing Data Center * Department: Geo-Risks and Civil Security
 
-Questions about the code? Open an issue or write to Patrick Aravena Pelizari ([patrick.aravenapelizari@dlr.de](mailto:patrick.aravenapelizari@dlr.de)).
+## Contributing
+
+The UKIS team welcomes contributions from the community. For more detailed information, see our guide on [contributing](CONTRIBUTING.md) if you're interested in getting involved.
+
+## What is UKIS?
+
+The DLR project Environmental and Crisis Information System (the German abbreviation is UKIS, standing for [Umwelt- und Kriseninformationssysteme](https://www.dlr.de/en/eoc/about-us/german-remote-sensing-data-center/geo-risks-and-civil-security/information-systems-and-geomatics/ukis)) aims at harmonizing the development of information systems at the German Remote Sensing Data Center (DFD) and setting up a framework of modularized and generalized software components.
+
+UKIS is intended to ease and standardize the process of setting up specific information systems and thus bridging the gap from EO product generation and information fusion to the delivery of products and information to end users.
+
+Furthermore, the intention is to save and broaden know-how that was and is invested and earned in the development of information systems and components in several ongoing and future DFD projects.
+
